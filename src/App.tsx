@@ -220,14 +220,14 @@ export default function WeddingInvitation() {
       alert("Please configure the SCRIPT_URL in App.tsx to enable form submissions.");
       return;
     }
-    
+
     setIsSubmitting(true);
     setSubmitStatus(null);
-    
+
     try {
       const params = new URLSearchParams();
       params.append("formName", formName);
-      
+
       // Explicit mapping of keys to Sheet Headers
       const fieldMapping: Record<string, string> = {
         name: "Name",
@@ -251,7 +251,7 @@ export default function WeddingInvitation() {
 
       // Since we use no-cors, we can't read the response, so we assume success if no exception
       setSubmitStatus(`${formName}_success` as any);
-      
+
       // Reset forms
       if (formName === "rsvp") setRsvpData({ name: "", guests: "1", dietary: "" });
       else setWishData({ name: "", message: "" });
@@ -329,7 +329,7 @@ export default function WeddingInvitation() {
 
             {/* Content Overlay - Stacked Layout */}
             <div className="relative z-20 h-full w-full flex flex-col items-center bg-white">
-              
+
               {/* Top Section - Text */}
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
@@ -339,13 +339,13 @@ export default function WeddingInvitation() {
               >
                 {/* Decorative Inner Border */}
                 <div className="absolute inset-4 border border-theme-200/50 rounded-[2rem] pointer-events-none" />
-                
+
                 {/* Prominent Floral Accents */}
                 <InviteImage src={flowerCornerImage} className="absolute -top-6 -left-6 w-32 md:w-44 opacity-40 md:opacity-20 -rotate-90" alt="" />
                 <InviteImage src={flowerCornerImage} className="absolute -top-6 -right-6 w-32 md:w-44 opacity-40 md:opacity-20 rotate-0" alt="" />
 
                 {/* Main Orchid Watermark */}
-                <InviteImage src={flowerImage} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 md:w-96 opacity-[0.12] pointer-events-none" alt="" />
+                <InviteImage src={flowerImage} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 md:w-96 opacity-[0.12] pointer-events-none" alt="" loading="eager" />
 
                 <span className="inline-block px-4 py-1.5 rounded-full bg-theme-200/60 backdrop-blur-md border border-theme-300 text-[8px] md:text-xs uppercase tracking-[0.4em] text-theme-900 font-bold mb-3 md:mb-4 relative z-10">
                   The Wedding Invitation
@@ -363,6 +363,8 @@ export default function WeddingInvitation() {
                   loop
                   muted
                   playsInline
+                  preload="auto"
+                  poster="/green_orchid_corner.png"
                   className="w-full h-full object-contain"
                   onCanPlay={(e) => (e.currentTarget.playbackRate = 0.8)}
                 >
@@ -447,12 +449,10 @@ export default function WeddingInvitation() {
 
                 {/* Top Circle Arch Floral Arrangement */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[320px] h-auto z-20 pointer-events-none -translate-y-4">
-                  <motion.img
-                    initial={{ opacity: 0, scale: 0.8, y: 10 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    transition={{ duration: 1.5, delay: 0.8 }}
+                  <InviteImage
                     src={flowerArchImage}
                     alt=""
+                    eager
                     className="w-full h-auto object-contain drop-shadow-[0_8px_15px_rgba(0,0,0,0.15)]"
                   />
                 </div>
@@ -736,7 +736,7 @@ export default function WeddingInvitation() {
                         <div className="w-8 h-px bg-theme-400" />
                         <span className="text-theme-600 font-bold uppercase tracking-[0.4em] text-[9px] md:text-[11px]">The Venue</span>
                       </div>
-                        <h2 className="font-playball text-[3.5rem] sm:text-[4rem] md:text-[5.5rem] text-theme-900 leading-[1] drop-shadow-sm ml-[-4px]">
+                      <h2 className="font-playball text-[3.5rem] sm:text-[4rem] md:text-[5.5rem] text-theme-900 leading-[1] drop-shadow-sm ml-[-4px]">
                         Eligan resort
                       </h2>
                     </div>
@@ -944,7 +944,7 @@ export default function WeddingInvitation() {
                           />
                         </div>
                         <div className="pt-6 flex justify-center">
-                          <button 
+                          <button
                             disabled={isSubmitting}
                             className="bg-theme-800 text-white px-12 py-5 rounded-full font-bold uppercase tracking-[0.3em] text-[10px] hover:bg-theme-900 hover:shadow-xl hover:shadow-theme-900/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 group/btn inline-flex items-center gap-4"
                           >
