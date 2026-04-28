@@ -202,7 +202,7 @@ function CountdownTimer() {
   );
 }
 
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwPF232Meqv4P56WQku65d5dlJgzU5wz799BJkanXfcSqkjbgd7N54Xrs19Ux619qS9/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyzw7z6J7oKXO7DjtNQYldCF5TzAO4bwNju0m-ICagsUjmrsnxQOJ4mCNcpW_b8QOS2/exec";
 
 export default function WeddingInvitation() {
   const [isOpened, setIsOpened] = useState(false);
