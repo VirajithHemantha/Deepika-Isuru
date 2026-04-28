@@ -364,7 +364,6 @@ export default function WeddingInvitation() {
                   muted
                   playsInline
                   preload="auto"
-                  poster="/green_orchid_corner.png"
                   className="w-full h-full object-contain"
                   onCanPlay={(e) => (e.currentTarget.playbackRate = 0.8)}
                 >
