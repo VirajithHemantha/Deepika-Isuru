@@ -512,7 +512,7 @@ export default function WeddingInvitation() {
                     </div>
                     <div className="font-cinzel space-y-1">
                       <p className="text-sm md:text-base text-stone-700 tracking-[0.2em] md:tracking-[0.3em] font-bold">2026.05.28</p>
-                      <p className="text-[8px] md:text-[9px] text-theme-600 tracking-[0.2em] uppercase font-bold">Eligan resort, Palmadulla</p>
+                      <p className="text-[8px] md:text-[9px] text-theme-600 tracking-[0.2em] uppercase font-bold">Eligan resort, Lellopitiya</p>
                     </div>
                   </motion.div>
                 </div>
@@ -748,7 +748,7 @@ export default function WeddingInvitation() {
                           <MapPin className="w-4 h-4 text-theme-500" />
                         </div>
                         <p className="text-lg md:text-xl text-stone-700 font-cinzel font-medium leading-relaxed tracking-wide">
-                          Palmadulla.
+                          Lellopitiya.
                         </p>
                       </div>
 
@@ -825,7 +825,7 @@ export default function WeddingInvitation() {
                     <div className="h-px w-16 md:w-24 bg-gradient-to-l from-transparent to-theme-300" />
                   </div>
                   <p className="text-stone-300 text-sm md:text-base max-w-md mx-auto leading-relaxed mb-16 tracking-wide font-light">
-                    We would be absolutely thrilled to celebrate with you. Kindly respond by the end of March.
+                    We would be absolutely thrilled to celebrate with you. Kindly respond by the middle of May.
                   </p>
 
                   {/* Premium RSVP Form */}
