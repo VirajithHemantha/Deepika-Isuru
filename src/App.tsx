@@ -204,8 +204,8 @@ function CountdownTimer() {
   );
 }
 
-// Set to this couple's own Google Apps Script URL to enable RSVPs and wishes.
-const SCRIPT_URL: string = "";
+// Google Apps Script web app that saves RSVPs and wishes to the couple's sheet.
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbycZ9Y1DIkYuSaJBKNaReiBFyBOfU5Zee8FcjH33ThVHlwzR6wIJ_SZdTNeQae5xqW8/exec";
 
 const guestName = readGuestName(window.location);
 
@@ -218,14 +218,9 @@ export default function WeddingInvitation() {
   const [rsvpData, setRsvpData] = useState({ name: guestName, guests: "1", dietary: "" });
   const [wishData, setWishData] = useState({ name: guestName, message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<null | "rsvp_success" | "wish_success" | "error">(null);
+  const [submitStatus, setSubmitStatus] = useState<null | "rsvp_success" | "wish_success" | "rsvp_error" | "wish_error">(null);
 
   const handleSubmit = async (formName: "rsvp" | "wish", data: any) => {
-    if (!SCRIPT_URL) {
-      alert("Please configure the SCRIPT_URL in App.tsx to enable form submissions.");
-      return;
-    }
-
     setIsSubmitting(true);
     setSubmitStatus(null);
 
@@ -246,16 +241,11 @@ export default function WeddingInvitation() {
         params.append(headerName, data[key]);
       });
 
-      // Using GET with no-cors is the most reliable way to trigger Google Apps Script
-      // even if the browser blocks the JSON response due to CORS redirects.
-      await fetch(`${SCRIPT_URL}?${params.toString()}`, {
-        method: 'GET',
-        mode: 'no-cors',
-        cache: 'no-cache'
-      });
+      const response = await fetch(`${SCRIPT_URL}?${params.toString()}`, { cache: "no-store" });
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.message);
 
-      // Since we use no-cors, we can't read the response, so we assume success if no exception
-      setSubmitStatus(`${formName}_success` as any);
+      setSubmitStatus(`${formName}_success`);
 
       // Reset forms
       if (formName === "rsvp") setRsvpData({ name: guestName, guests: "1", dietary: "" });
@@ -263,7 +253,7 @@ export default function WeddingInvitation() {
 
     } catch (error) {
       console.error("Submission error:", error);
-      setSubmitStatus("error");
+      setSubmitStatus(`${formName}_error`);
     } finally {
       setIsSubmitting(false);
     }
@@ -908,6 +898,11 @@ export default function WeddingInvitation() {
                           {isSubmitting ? "Sending..." : (submitStatus === "rsvp_success" ? "Thank You!" : "Send RSVP")}
                         </button>
                       </div>
+                      {submitStatus === "rsvp_error" && (
+                        <p role="alert" className="text-center text-sm text-red-300">
+                          Sorry, that didn't send. Please check your connection and try again.
+                        </p>
+                      )}
                     </form>
                   </div>
                 </motion.div>
@@ -976,6 +971,11 @@ export default function WeddingInvitation() {
                             {isSubmitting ? "Sending..." : (submitStatus === "wish_success" ? "Wishes Sent!" : "Send Wishes")}
                           </button>
                         </div>
+                      {submitStatus === "wish_error" && (
+                        <p role="alert" className="text-center text-sm text-red-700">
+                          Sorry, that didn't send. Please check your connection and try again.
+                        </p>
+                      )}
                       </form>
                     </div>
 
