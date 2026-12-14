@@ -10,7 +10,7 @@ import { brideName, groomName, readGuestName } from "./invitation";
  * Accents: Green
  */
 
-const backgroundMusic = "/hathara-kendare-shihan-mihiranga.mp3";
+const backgroundMusic = "/event-story-wedding.mp3";
 
 const flowerImage = "/green_orchid.png";
 const flowerCornerImage = "/green_orchid_corner.png";
@@ -775,7 +775,7 @@ export default function WeddingInvitation() {
 
                     <div className="pt-8 w-full md:w-auto">
                       <button
-                        onClick={() => window.open('https://www.google.com/maps/search/?api=1&query=Nil%20Diya%20Beach%20Resort%2C%20Matara', '_blank')}
+                        onClick={() => window.open('https://maps.app.goo.gl/6LYgRmeMkNCGchzb9', '_blank')}
                         className="w-full md:w-auto flex items-center justify-center gap-4 bg-theme-800 text-white px-10 py-5 rounded-full font-bold uppercase tracking-[0.2em] text-[10px] md:text-xs hover:bg-theme-900 hover:shadow-xl hover:shadow-theme-900/20 transition-all duration-300 group"
                       >
                         <MapPin className="w-4 h-4 group-hover:-translate-y-1 transition-transform duration-300" />
@@ -796,7 +796,7 @@ export default function WeddingInvitation() {
                     {/* The Maps iframe */}
                     <div className="absolute inset-0 w-full h-full scale-[1.2] group-hover:scale-[1.15] transition-transform duration-[2s]">
                       <iframe
-                        src="https://maps.google.com/maps?q=Nil%20Diya%20Beach%20Resort,%20Matara&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                        src="https://maps.google.com/maps?q=Hotel%20Nildiya,%2012%20Medagoda%20Rd,%20Matara&t=&z=16&ie=UTF8&iwloc=&output=embed"
                         width="100%"
                         height="100%"
                         style={{ border: 0 }}
